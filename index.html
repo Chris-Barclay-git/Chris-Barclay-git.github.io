@@ -103,6 +103,7 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
  .grid2{grid-template-columns:minmax(0,1fr)}
  .skills .wrap>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:600px){.proj .shot.kw svg{aspect-ratio:1/1}}
 @media(max-width:480px){.skills .wrap>div{grid-template-columns:minmax(0,1fr)} nav .wrap a.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sat{animation:none!important}}
 .sat{animation:orbit 40s linear infinite;transform-origin:600px 900px}
@@ -210,7 +211,7 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
 
   <article class="proj feature">
    <div class="shot kw">
-    <svg viewBox="0 0 1280 600" role="img" aria-label="Illustration: KiwiWatch's cartoon map of New Zealand under a night sky, with satellite orbits and earthquake markers">
+    <svg viewBox="0 0 1280 600" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration: KiwiWatch's cartoon map of New Zealand under a night sky, with satellite orbits and earthquake markers">
      <defs><linearGradient id="kwsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#123f48"/></linearGradient></defs>
      <rect width="1280" height="600" fill="url(#kwsky)"/>
      <g fill="#fff" opacity=".65"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="130" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="100" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="640" cy="200" r="1"/><circle cx="1120" cy="60" r="1.5"/><circle cx="1220" cy="180" r="1.1"/><circle cx="1180" cy="420" r="1.3"/><circle cx="110" cy="260" r="1.2"/><circle cx="260" cy="380" r="1"/><circle cx="520" cy="470" r="1.4"/><circle cx="90" cy="520" r="1.1"/><circle cx="380" cy="560" r="1"/><circle cx="600" cy="330" r="1.2"/></g>
