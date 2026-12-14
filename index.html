@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Barclay</title>
+<meta name="description" content="Chris Barclay, full stack developer in Hawke's Bay, New Zealand. Dev Academy Aotearoa graduate, ex winemaker. Projects, CV and contact.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23123f48'/><circle cx='12' cy='13' r='4' fill='%23ff7f5c'/><circle cx='20' cy='13' r='4' fill='%23ff7f5c'/><circle cx='16' cy='20' r='4' fill='%23ff7f5c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1d21);--ink:light-dark(#10262b,#e8f0f0);--soft:light-dark(#4a6267,#a9bec1);
+--panel:light-dark(#eef5f4,#13292e);--line:light-dark(#d3e2e0,#23434a);
+--teal:#123f48;--vine:light-dark(#4f7a32,#9cc77a);--accent:#ff7f5c;--accent-ink:light-dark(#b8452a,#ff9b7f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--accent-ink)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:24px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 36px;font-size:17px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--teal) 94%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Outfit;color:#fff;font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{color:#cfe3e2;text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:#fff}
+
+/* hero */
+.hero{position:relative;background:var(--teal);color:#fff;overflow:hidden;padding-bottom:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-bottom:clamp(150px,20vw,240px)}
+.hero h1{font-size:clamp(42px,6.5vw,72px);margin:10px 0 16px}
+.hero p{font-size:18px;color:#d6e7e6;max-width:52ch;margin:0 0 10px}
+.tag{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:14px;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15.5px;border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#2a0f06}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible,.links a:focus-visible{outline:3px solid #ffd2c4;outline-offset:3px}
+.photo{justify-self:center;align-self:center;width:min(100%,340px);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid rgba(255,255,255,.14);box-shadow:0 30px 60px rgba(0,0,0,.35);object-fit:cover}
+.scene{position:absolute;inset:auto 0 0 0;width:100%;height:auto;z-index:0}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px}
+.about p{margin:0 0 16px;max-width:64ch}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:var(--panel);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font:700 34px/1.1 Outfit,sans-serif;color:var(--vine)}
+.fact span{color:var(--soft);font-size:15px}
+
+/* projects */
+.projects{background:var(--panel)}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;margin-bottom:28px}
+.proj.feature{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.proj .shot{background:#0b1e22;display:flex;flex-direction:column;justify-content:flex-start;min-height:220px}
+.proj .shot img{width:100%;height:auto}
+.proj .body{padding:clamp(22px,3vw,34px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid2 .proj{margin:0;grid-template-rows:auto 1fr}
+.meta{color:var(--soft);font-size:14.5px;margin:6px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+.proj h4{font:600 15px/1.3 Inter,sans-serif;margin:16px 0 4px;color:var(--vine)}
+.proj p{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--line);color:var(--ink)}
+.links a.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+
+/* skills */
+.skills .wrap>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.skill h3{font-size:19px;margin-bottom:10px}
+.skill ul{margin:0;padding:0;list-style:none}
+.skill li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+
+/* timeline */
+.time{display:grid;gap:0;border-left:3px solid var(--line);margin-left:6px}
+.step{position:relative;padding:0 0 26px 26px}
+.step::before{content:"";position:absolute;left:-9.5px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--vine)}
+.step.now::before{background:var(--accent);border-color:var(--accent)}
+.step b{font-family:Outfit;font-size:20px}
+.step small{display:block;color:var(--soft);font-size:14.5px}
+.step p{margin:6px 0 0;max-width:70ch}
+
+/* contact */
+.contact{background:var(--teal);color:#fff;text-align:center}
+.contact p{color:#d6e7e6;max-width:56ch;margin:0 auto 8px}
+.contact .btns{justify-content:center}
+footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding:18px 16px}
+
+@media(max-width:860px){
+ .hero .wrap,.about .wrap,.proj.feature{grid-template-columns:minmax(0,1fr)}
+ .photo{width:min(45vw,200px);grid-row:1;justify-self:start}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .skills .wrap>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.skills .wrap>div{grid-template-columns:minmax(0,1fr)} nav .wrap a.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sat{animation:none!important}}
+.sat{animation:orbit 40s linear infinite;transform-origin:600px 900px}
+@keyframes orbit{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <b>Chris Barclay</b>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills" class="hide-s">Skills</a>
+  <a href="#experience" class="hide-s">Experience</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <span class="tag">Available from January 2027 · open to remote or relocating</span>
+   <h1>Kia ora, I'm Chris.</h1>
+   <p>Full stack developer in Hawke's Bay, New Zealand. I spent eight years in wine, then retrained at Dev Academy Aotearoa. Now I build web apps with React, TypeScript and Node.</p>
+   <div class="btns">
+    <a class="btn main" href="assets/Chris_Barclay_CV_2026.pdf" download>Download my CV (PDF)</a>
+    <a class="btn" href="https://github.com/Chris-Barclay-git">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/chris-barclay-dev">LinkedIn</a>
+   </div>
+  </div>
+  <img class="photo" src="assets/chris.jpg" alt="Chris Barclay in front of wine barrels" width="500" height="500">
+ </div>
+
+ <!-- Hawke's Bay at dusk: hills, vine rows and a satellite crossing the sky -->
+ <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6a70"/><stop offset="1" stop-color="#1d535b"/></linearGradient>
+   <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6b3a"/><stop offset="1" stop-color="#2c5230"/></linearGradient>
+   <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4a2a"/><stop offset="1" stop-color="#1b3320"/></linearGradient>
+  </defs>
+  <g fill="#fff" opacity=".7">
+   <circle cx="90" cy="30" r="1.4"/><circle cx="260" cy="60" r="1"/><circle cx="410" cy="22" r="1.6"/><circle cx="700" cy="40" r="1.1"/><circle cx="880" cy="18" r="1.4"/><circle cx="1010" cy="70" r="1"/><circle cx="1140" cy="34" r="1.5"/><circle cx="560" cy="80" r="1"/>
+  </g>
+  <path d="M-20 140 Q300 20 620 90 T1240 70" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 8"/>
+  <g class="sat"><g transform="translate(600 58)"><rect x="-5" y="-4" width="10" height="8" rx="1.5" fill="#ffd2c4"/><rect x="-22" y="-3" width="14" height="6" fill="#9fd3d6"/><rect x="8" y="-3" width="14" height="6" fill="#9fd3d6"/></g></g>
+  <!-- far ridge with a peak -->
+  <path d="M0 170 C120 150 220 158 330 140 C420 126 470 92 540 96 C600 100 640 140 720 146 C840 156 960 128 1200 150 L1200 260 L0 260Z" fill="url(#far)"/>
+  <path d="M540 96 C600 100 640 140 720 146 L540 146Z" fill="#163f46" opacity=".5"/>
+  <!-- mid hill -->
+  <path d="M0 200 C180 168 360 176 560 190 C760 204 940 170 1200 184 L1200 260 L0 260Z" fill="url(#mid)"/>
+  <!-- vine rows on near slope -->
+  <path d="M0 226 C260 196 520 206 760 220 C940 230 1060 214 1200 210 L1200 260 L0 260Z" fill="url(#near)"/>
+  <g stroke="#6f9a4b" stroke-width="3" stroke-linecap="round" opacity=".85">
+   <path d="M40 252 L180 224"/><path d="M120 256 L270 220"/><path d="M210 258 L360 218"/><path d="M300 260 L450 220"/><path d="M390 260 L540 222"/><path d="M480 260 L630 224"/><path d="M570 260 L720 226"/><path d="M660 260 L800 228"/><path d="M750 260 L880 228"/><path d="M840 260 L960 226"/><path d="M930 260 L1040 222"/><path d="M1020 260 L1120 218"/><path d="M1110 260 L1200 222"/>
+  </g>
+ </svg>
+</header>
+
+<section id="about" class="about band">
+ <div class="wrap">
+  <div>
+   <h2>From the cellar to code</h2>
+   <p>I spent eight years in wine, from lab work and QA to running VIP tastings and training teams of interns across six vintages. I loved the teamwork, but the industry limited where I could live and work, and I kept reading about how fast tech was moving. My only regret is not switching sooner.</p>
+   <p>In mid 2026 I worked through The Odin Project to check I really wanted to code. Then I did about 800 hours at Dev Academy Aotearoa, shipping apps in agile teams with daily stand-ups, pair programming, pull requests and retros. Since graduating I've been building KiwiWatch on my own to keep practising.</p>
+   <p>I code alongside AI tools like Claude Code, and I aim for balance: using every tool available while keeping a human hand on the process. Vintage is a great test of teamwork under pressure, and I bring the same calm, humour and communication to dev teams.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><b>800 hours</b><span>of full stack training at Dev Academy Aotearoa, Aug–Dec 2026</span></div>
+   <div class="fact"><b>6–8 interns</b><span>trained and supervised each vintage at Te Mata Estate</span></div>
+   <div class="fact"><b>17,000</b><span>satellites KiwiWatch filters down to the ones over New Zealand</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects" class="projects band">
+ <div class="wrap">
+  <h2>Projects</h2>
+  <p class="lede">Small, finished projects from bootcamp and since. Each one has what I used, why I built it and what I'd do differently next time.</p>
+
+  <article class="proj feature">
+   <div class="shot"><img src="assets/flowstate-home.jpg" alt="Flow State home screen: choosing a theme and timer length" width="1280" height="800" loading="lazy"><img src="assets/flowstate-focus.jpg" alt="A Flow State focus session over the Forest theme" width="1280" height="800" loading="lazy"></div>
+   <div class="body">
+    <h3>Flow State</h3>
+    <p class="meta">Dev Academy final group project · team of 3 · December 2026</p>
+    <p>A calm Pomodoro focus timer. Pick a scene, focus, then take a guided breathing break. Signed-in users can save flows, rate sessions and see their focus streaks and weekly activity.</p>
+    <ul class="chips"><li>React</li><li>TypeScript</li><li>TanStack Query</li><li>Node.js</li><li>Express</li><li>Knex</li><li>PostgreSQL</li><li>Auth0</li><li>Vitest</li><li>Render</li></ul>
+    <h4>Why I built it</h4>
+    <p>It was our final project at Dev Academy. Brandon brought the idea of a study timer that feels calm rather than stressful, and the three of us designed and built it together. My role was working through the kanban tickets, managing our Git flow and building the CRUD features.</p>
+    <h4>What I learned</h4>
+    <p>How to keep a team's Git history clean: small branches, pull requests with reviews and clear commit messages. Over the project we merged 48 pull requests.</p>
+    <h4>What I'd improve</h4>
+    <p>It runs on Render's free plan, so the first load can take about 30 seconds while the server wakes up. I'd move it to always-on hosting and add a loading screen that explains the wait.</p>
+    <div class="links">
+     <a class="go" href="https://flow-state-uo3k.onrender.com/">Try it live</a>
+     <a href="https://github.com/Chris-Barclay-git/flow-state">Source code</a>
+    </div>
+    <p class="note">The live site may take up to a minute to wake up on first visit.</p>
+   </div>
+  </article>
+
+  <article class="proj feature">
+   <div class="shot">
+    <svg viewBox="0 0 640 400" width="100%" role="img" aria-label="Illustration: satellites tracking across a night sky above New Zealand hills">
+     <rect width="640" height="400" fill="#0b1e22"/>
+     <g fill="#fff" opacity=".6"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="110" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="90" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="520" cy="170" r="1"/><circle cx="110" cy="190" r="1.2"/></g>
+     <g fill="none" stroke-width="1.5" stroke-dasharray="3 6"><path d="M-10 260 Q320 20 650 200" stroke="#9fd3d6" stroke-opacity=".5"/><path d="M-10 160 Q300 300 650 120" stroke="#ff7f5c" stroke-opacity=".5"/><path d="M80 -10 Q260 220 650 300" stroke="#ffd2c4" stroke-opacity=".4"/></g>
+     <g><circle cx="230" cy="127" r="6" fill="#9fd3d6"/><circle cx="452" cy="196" r="6" fill="#ff7f5c"/><circle cx="330" cy="168" r="5" fill="#ffd2c4"/></g>
+     <path d="M0 330 C120 300 220 312 330 296 C440 280 520 300 640 290 L640 400 L0 400Z" fill="#1d535b"/>
+     <path d="M0 360 C160 338 360 350 640 334 L640 400 L0 400Z" fill="#2c5230"/>
+    </svg>
+   </div>
+   <div class="body">
+    <h3>KiwiWatch</h3>
+    <p class="meta">Solo project · December 2026</p>
+    <p>A preppers' control centre for New Zealand: one map with live weather warnings, earthquakes, volcano alert levels, planes, ships, tides and satellites, plus a go-bag checklist and a preparedness quiz.</p>
+    <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Express</li><li>Knex</li><li>PostgreSQL</li><li>SQLite</li><li>Auth0</li><li>satellite.js</li><li>Vitest</li></ul>
+    <h4>Why I built it</h4>
+    <p>After graduating I wanted to keep practising full stack TypeScript on something I'd actually use, with real, messy public data. I'm into sci-fi and being prepared, so a map of everything happening around New Zealand felt right. Getting satellites to show up was a big moment.</p>
+    <h4>What I learned</h4>
+    <p>How to tame lots of different public APIs: the server fetches each source, tidies it into a small shape and caches it so they aren't hit on every page load. The satellite layer narrows about 17,000 satellites to the ones over NZ, and the client moves them every second.</p>
+    <h4>What I'd improve</h4>
+    <p>Deploy it so people can try it, add GitHub Actions so the tests run on every push, and open a pull request for each ticket even when working alone.</p>
+    <div class="links">
+     <a class="go" href="https://github.com/Chris-Barclay-git/Kiwi-Watch">Source code</a>
+    </div>
+   </div>
+  </article>
+
+ </div>
+</section>
+
+<section id="skills" class="skills band">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">What I use day to day, and what I've used in projects.</p>
+  <div>
+   <div class="skill"><h3>Core</h3><ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Express</li><li>SQL</li></ul></div>
+   <div class="skill"><h3>Familiar</h3><ul><li>PostgreSQL and SQLite</li><li>Knex.js</li><li>REST APIs</li><li>Auth0</li><li>TanStack Query</li><li>React Router</li><li>Tailwind, HTML, CSS</li></ul></div>
+   <div class="skill"><h3>Testing and tools</h3><ul><li>Vitest</li><li>React Testing Library</li><li>Supertest</li><li>Git and GitHub</li><li>Render and Vercel</li><li>Claude Code, Copilot</li></ul></div>
+   <div class="skill"><h3>Team</h3><ul><li>Stand-ups and retros</li><li>Pair programming</li><li>Code review</li><li>Kanban tickets</li><li>Training and mentoring</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="experience" class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">The full details are in my <a href="assets/Chris_Barclay_CV_2026.pdf" download>CV</a>.</p>
+  <div class="time">
+   <div class="step now"><b>Software Developer, Dev Academy Aotearoa</b><small>Aug – Dec 2026</small><p>Intensive full-time programme of about 800 hours: daily coding, pair programming and agile team projects, deployed on Render and Vercel.</p></div>
+   <div class="step"><b>The Odin Project</b><small>Jun – Aug 2026</small><p>Worked through the foundations to test whether I really wanted to retrain as a developer.</p></div>
+   <div class="step"><b>Cellar Hand, Te Mata Estate, Hawke's Bay</b><small>Jun 2023 – Jun 2026</small><p>Led and supervised 6–8 interns a year across three vintages. Lab work and QA, where a small mistake could cost a whole tank.</p></div>
+   <div class="step"><b>Vintage Intern, Paringa Estate, Australia</b><small>Jan – Jun 2023</small><p>A full vintage covering fruit receival, fermentation, pressing and lab work.</p></div>
+   <div class="step"><b>Cellar Door Host, Te Mata Estate</b><small>Jun – Dec 2022</small><p>Ran the shop and hosted private VIP tastings and tours.</p></div>
+   <div class="step"><b>Bachelor of Wine Science and Viticulture, EIT</b><small>2018 – 2021</small><p>Awarded a Constellation Brands scholarship for viticulture in 2019.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact band">
+ <div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm looking for a developer role from January 2027, in Hawke's Bay, remote, or somewhere new. And after eight years in wine, I'll have a pairing ready for the team's Friday pizza.</p>
+  <div class="btns">
+   <a class="btn main" href="mailto:chrisb11101@gmail.com">Email me</a>
+   <a class="btn" href="https://www.linkedin.com/in/chris-barclay-dev">LinkedIn</a>
+   <a class="btn" href="https://github.com/Chris-Barclay-git">GitHub</a>
+   <a class="btn" href="assets/Chris_Barclay_CV_2026.pdf" download>Download CV</a>
+  </div>
+ </div>
+</section>
+
+<footer>© 2026 Chris Barclay · Hosted on GitHub Pages</footer>
+
+</body>
+</html>
