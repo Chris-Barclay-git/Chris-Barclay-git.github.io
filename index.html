@@ -60,8 +60,8 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .proj{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;margin-bottom:28px}
 .proj .shot{background:#0b1e22;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .proj .shot img{width:100%;height:auto}
-.proj .shot.kw{background:#2fb5f5;display:flex;justify-content:center;padding:clamp(12px,2vw,24px) 0 0}
-.proj .shot.kw img{width:auto;height:auto;max-width:100%;max-height:min(70vh,620px)}
+.proj .shot.kw{background:#0b1e22;display:block}
+.proj .shot.kw svg{width:100%;height:auto;display:block}
 .proj .body{padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px)}
 .proj .why h4:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
@@ -209,7 +209,19 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
   </article>
 
   <article class="proj feature">
-   <div class="shot kw"><img src="assets/kiwiwatch-map.png" alt="KiwiWatch map of New Zealand with layer toggles and a list of recent earthquakes" width="1130" height="1215" loading="lazy">
+   <div class="shot kw">
+    <svg viewBox="0 0 1280 600" role="img" aria-label="Illustration: KiwiWatch's cartoon map of New Zealand under a night sky, with satellite orbits and earthquake markers">
+     <defs><linearGradient id="kwsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a1f"/><stop offset="1" stop-color="#123f48"/></linearGradient></defs>
+     <rect width="1280" height="600" fill="url(#kwsky)"/>
+     <g fill="#fff" opacity=".65"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="130" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="100" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="640" cy="200" r="1"/><circle cx="1120" cy="60" r="1.5"/><circle cx="1220" cy="180" r="1.1"/><circle cx="1180" cy="420" r="1.3"/><circle cx="110" cy="260" r="1.2"/><circle cx="260" cy="380" r="1"/><circle cx="520" cy="470" r="1.4"/><circle cx="90" cy="520" r="1.1"/><circle cx="380" cy="560" r="1"/><circle cx="600" cy="330" r="1.2"/></g>
+     <g fill="none" stroke-width="2" stroke-dasharray="4 8"><path d="M-20 420 Q560 -60 1300 160" stroke="#9fd3d6" stroke-opacity=".55"/><path d="M-20 200 Q520 520 1300 360" stroke="#ff7f5c" stroke-opacity=".5"/><path d="M200 -20 Q700 360 1300 560" stroke="#ffd2c4" stroke-opacity=".4"/></g>
+     <image href="assets/nz-map.png" x="700" y="36" width="381" height="540"/>
+     <g fill="none" stroke="#ff5a6e" stroke-width="2.5"><circle cx="1003" cy="160" r="16" opacity=".55"/><circle cx="1003" cy="160" r="26" opacity=".25"/><circle cx="733" cy="483" r="16" opacity=".55"/><circle cx="733" cy="483" r="26" opacity=".25"/><circle cx="977" cy="294" r="13" opacity=".45"/></g>
+     <g fill="#ff5a6e" stroke="#14202e" stroke-width="3"><circle cx="1003" cy="160" r="8"/><circle cx="733" cy="483" r="8"/><circle cx="977" cy="294" r="6"/></g>
+     <g transform="translate(300 216) rotate(-18)"><rect x="-9" y="-7" width="18" height="14" rx="3" fill="#ffd2c4" stroke="#14202e" stroke-width="3"/><rect x="-40" y="-6" width="26" height="12" fill="#9fd3d6" stroke="#14202e" stroke-width="3"/><rect x="14" y="-6" width="26" height="12" fill="#9fd3d6" stroke="#14202e" stroke-width="3"/></g>
+     <g transform="translate(470 432) rotate(12)"><rect x="-7" y="-6" width="14" height="12" rx="3" fill="#ff7f5c" stroke="#14202e" stroke-width="3"/><rect x="-30" y="-5" width="20" height="10" fill="#9fd3d6" stroke="#14202e" stroke-width="3"/><rect x="10" y="-5" width="20" height="10" fill="#9fd3d6" stroke="#14202e" stroke-width="3"/></g>
+     <g transform="translate(1180 270)"><rect x="-6" y="-5" width="12" height="10" rx="2" fill="#ffd2c4" stroke="#14202e" stroke-width="2.5"/><rect x="-24" y="-4" width="16" height="8" fill="#9fd3d6" stroke="#14202e" stroke-width="2.5"/><rect x="8" y="-4" width="16" height="8" fill="#9fd3d6" stroke="#14202e" stroke-width="2.5"/></g>
+    </svg>
    </div>
    <div class="body">
     <div>
