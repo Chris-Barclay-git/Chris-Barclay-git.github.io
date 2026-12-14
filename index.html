@@ -58,10 +58,11 @@ nav a:hover,nav a:focus-visible{color:#fff}
 /* projects */
 .projects{background:var(--panel)}
 .proj{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;margin-bottom:28px}
-.proj.feature{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.proj .shot{background:#0b1e22;display:flex;flex-direction:column;justify-content:flex-start;min-height:220px}
+.proj .shot{background:#0b1e22;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .proj .shot img{width:100%;height:auto}
-.proj .body{padding:clamp(22px,3vw,34px)}
+.proj .shot svg{grid-column:1/-1;width:100%;height:auto;display:block}
+.proj .body{padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px)}
+.proj .why h4:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .grid2 .proj{margin:0;grid-template-rows:auto 1fr}
 .meta{color:var(--soft);font-size:14.5px;margin:6px 0 14px}
@@ -96,7 +97,7 @@ nav a:hover,nav a:focus-visible{color:#fff}
 footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding:18px 16px}
 
 @media(max-width:860px){
- .hero .wrap,.about .wrap,.proj.feature{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.about .wrap,.proj .body{grid-template-columns:minmax(0,1fr)}
  .photo{width:min(45vw,200px);grid-row:1;justify-self:start}
  .grid2{grid-template-columns:minmax(0,1fr)}
  .skills .wrap>div{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,48 +185,56 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
   <article class="proj feature">
    <div class="shot"><img src="assets/flowstate-home.jpg" alt="Flow State home screen: choosing a theme and timer length" width="1280" height="800" loading="lazy"><img src="assets/flowstate-focus.jpg" alt="A Flow State focus session over the Forest theme" width="1280" height="800" loading="lazy"></div>
    <div class="body">
+    <div>
     <h3>Flow State</h3>
     <p class="meta">Dev Academy final group project · team of 3 · December 2026</p>
     <p>A calm Pomodoro focus timer. Pick a scene, focus, then take a guided breathing break. Signed-in users can save flows, rate sessions and see their focus streaks and weekly activity.</p>
     <ul class="chips"><li>React</li><li>TypeScript</li><li>TanStack Query</li><li>Node.js</li><li>Express</li><li>Knex</li><li>PostgreSQL</li><li>Auth0</li><li>Vitest</li><li>Render</li></ul>
+    <div class="links">
+     <a class="go" href="https://flow-state-uo3k.onrender.com/">Try it live</a>
+     <a href="https://github.com/Chris-Barclay-git/flow-state">Source code</a>
+    </div>
+    <p class="note">The live site may take up to a minute to wake up on first visit.</p>
+    </div>
+    <div class="why">
     <h4>Why I built it</h4>
     <p>It was our final project at Dev Academy. Brandon brought the idea of a study timer that feels calm rather than stressful, and the three of us designed and built it together. My role was working through the kanban tickets, managing our Git flow and building the CRUD features.</p>
     <h4>What I learned</h4>
     <p>How to keep a team's Git history clean: small branches, pull requests with reviews and clear commit messages. Over the project we merged 48 pull requests.</p>
     <h4>What I'd improve</h4>
     <p>I'd deploy it on Vercel, and let users see and use the flows other people have designed.</p>
-    <div class="links">
-     <a class="go" href="https://flow-state-uo3k.onrender.com/">Try it live</a>
-     <a href="https://github.com/Chris-Barclay-git/flow-state">Source code</a>
     </div>
-    <p class="note">The live site may take up to a minute to wake up on first visit.</p>
    </div>
   </article>
 
   <article class="proj feature">
    <div class="shot">
-    <svg viewBox="0 0 640 400" width="100%" role="img" aria-label="Illustration: satellites tracking across a night sky above New Zealand hills">
-     <rect width="640" height="400" fill="#0b1e22"/>
-     <g fill="#fff" opacity=".6"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="110" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="90" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="520" cy="170" r="1"/><circle cx="110" cy="190" r="1.2"/></g>
-     <g fill="none" stroke-width="1.5" stroke-dasharray="3 6"><path d="M-10 260 Q320 20 650 200" stroke="#9fd3d6" stroke-opacity=".5"/><path d="M-10 160 Q300 300 650 120" stroke="#ff7f5c" stroke-opacity=".5"/><path d="M80 -10 Q260 220 650 300" stroke="#ffd2c4" stroke-opacity=".4"/></g>
-     <g><circle cx="230" cy="127" r="6" fill="#9fd3d6"/><circle cx="452" cy="196" r="6" fill="#ff7f5c"/><circle cx="330" cy="168" r="5" fill="#ffd2c4"/></g>
-     <path d="M0 330 C120 300 220 312 330 296 C440 280 520 300 640 290 L640 400 L0 400Z" fill="#1d535b"/>
-     <path d="M0 360 C160 338 360 350 640 334 L640 400 L0 400Z" fill="#2c5230"/>
+    <svg viewBox="0 0 1280 400" role="img" aria-label="Illustration: satellites tracking across a night sky above New Zealand hills">
+     <rect width="1280" height="400" fill="#0b1e22"/>
+     <g fill="#fff" opacity=".6"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="110" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="90" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="700" cy="30" r="1.2"/><circle cx="820" cy="120" r="1"/><circle cx="940" cy="50" r="1.6"/><circle cx="1060" cy="100" r="1.1"/><circle cx="1180" cy="40" r="1.5"/><circle cx="1230" cy="170" r="1"/><circle cx="110" cy="190" r="1.2"/></g>
+     <g fill="none" stroke-width="1.5" stroke-dasharray="3 6"><path d="M-10 280 Q640 0 1290 230" stroke="#9fd3d6" stroke-opacity=".5"/><path d="M-10 150 Q600 330 1290 110" stroke="#ff7f5c" stroke-opacity=".5"/><path d="M160 -10 Q560 260 1290 300" stroke="#ffd2c4" stroke-opacity=".4"/></g>
+     <g><circle cx="420" cy="113" r="7" fill="#9fd3d6"/><circle cx="905" cy="203" r="7" fill="#ff7f5c"/><circle cx="660" cy="165" r="6" fill="#ffd2c4"/></g>
+     <path d="M0 320 C220 290 420 304 640 288 C860 272 1040 296 1280 282 L1280 400 L0 400Z" fill="#1d535b"/>
+     <path d="M0 356 C320 334 720 348 1280 330 L1280 400 L0 400Z" fill="#2c5230"/>
     </svg>
    </div>
    <div class="body">
+    <div>
     <h3>KiwiWatch</h3>
     <p class="meta">Solo project · December 2026</p>
     <p>A preppers' control centre for New Zealand: one map with live weather warnings, earthquakes, volcano alert levels, planes, ships, tides and satellites, plus a go-bag checklist and a preparedness quiz.</p>
     <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Express</li><li>Knex</li><li>PostgreSQL</li><li>SQLite</li><li>Auth0</li><li>satellite.js</li><li>Vitest</li></ul>
+    <div class="links">
+     <a class="go" href="https://github.com/Chris-Barclay-git/Kiwi-Watch">Source code</a>
+    </div>
+    </div>
+    <div class="why">
     <h4>Why I built it</h4>
     <p>After graduating I wanted to keep practising full stack TypeScript on something I'd actually use, with real, messy public data. I'm into sci-fi and being prepared, so a map of everything happening around New Zealand felt right. Getting satellites to show up was a big moment.</p>
     <h4>What I learned</h4>
     <p>How to tame lots of different public APIs: the server fetches each source, tidies it into a small shape and caches it so they aren't hit on every page load. The satellite layer narrows about 17,000 satellites to the ones over NZ, and the client moves them every second.</p>
     <h4>What I'd improve</h4>
     <p>I want to improve the UI.</p>
-    <div class="links">
-     <a class="go" href="https://github.com/Chris-Barclay-git/Kiwi-Watch">Source code</a>
     </div>
    </div>
   </article>
