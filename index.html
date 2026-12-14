@@ -60,7 +60,8 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .proj{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;margin-bottom:28px}
 .proj .shot{background:#0b1e22;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .proj .shot img{width:100%;height:auto}
-.proj .shot svg{grid-column:1/-1;width:100%;height:auto;display:block}
+.proj .shot.kw{background:#2fb5f5;display:flex;justify-content:center;padding:clamp(12px,2vw,24px) 0 0}
+.proj .shot.kw img{width:auto;height:auto;max-width:100%;max-height:min(70vh,620px)}
 .proj .body{padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px)}
 .proj .why h4:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
@@ -208,15 +209,7 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
   </article>
 
   <article class="proj feature">
-   <div class="shot">
-    <svg viewBox="0 0 1280 400" role="img" aria-label="Illustration: satellites tracking across a night sky above New Zealand hills">
-     <rect width="1280" height="400" fill="#0b1e22"/>
-     <g fill="#fff" opacity=".6"><circle cx="60" cy="50" r="1.5"/><circle cx="180" cy="110" r="1"/><circle cx="300" cy="40" r="1.6"/><circle cx="420" cy="90" r="1.2"/><circle cx="560" cy="60" r="1.5"/><circle cx="700" cy="30" r="1.2"/><circle cx="820" cy="120" r="1"/><circle cx="940" cy="50" r="1.6"/><circle cx="1060" cy="100" r="1.1"/><circle cx="1180" cy="40" r="1.5"/><circle cx="1230" cy="170" r="1"/><circle cx="110" cy="190" r="1.2"/></g>
-     <g fill="none" stroke-width="1.5" stroke-dasharray="3 6"><path d="M-10 280 Q640 0 1290 230" stroke="#9fd3d6" stroke-opacity=".5"/><path d="M-10 150 Q600 330 1290 110" stroke="#ff7f5c" stroke-opacity=".5"/><path d="M160 -10 Q560 260 1290 300" stroke="#ffd2c4" stroke-opacity=".4"/></g>
-     <g><circle cx="420" cy="113" r="7" fill="#9fd3d6"/><circle cx="905" cy="203" r="7" fill="#ff7f5c"/><circle cx="660" cy="165" r="6" fill="#ffd2c4"/></g>
-     <path d="M0 320 C220 290 420 304 640 288 C860 272 1040 296 1280 282 L1280 400 L0 400Z" fill="#1d535b"/>
-     <path d="M0 356 C320 334 720 348 1280 330 L1280 400 L0 400Z" fill="#2c5230"/>
-    </svg>
+   <div class="shot kw"><img src="assets/kiwiwatch-map.png" alt="KiwiWatch map of New Zealand with layer toggles and a list of recent earthquakes" width="1130" height="1215" loading="lazy">
    </div>
    <div class="body">
     <div>
