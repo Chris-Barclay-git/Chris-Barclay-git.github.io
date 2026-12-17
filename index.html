@@ -168,7 +168,7 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
   <div>
    <h2>From the cellar to code</h2>
    <p>I spent eight years in wine, from lab work and QA to running VIP tastings and training teams of interns across six vintages. I loved the teamwork, but wine limited where I could live and work. Tech kept pulling me in with how fast it moves, so I made the switch, and my only regret is not doing it sooner.</p>
-   <p>In 2026 I retrained at Dev Academy Aotearoa: about 800 hours shipping apps in agile teams with daily stand-ups, pair programming, pull requests and retros. Since graduating I've been building KiwiWatch on my own to keep practising.</p>
+   <p>In 2026 I retrained at Dev Academy Aotearoa: about 800 hours shipping apps in agile teams with daily stand-ups, pair programming, pull requests and retros. Since graduating I've been building KiwiWatch and the AI Existential Crisis Experiment on my own to keep practising.</p>
    <p>I code alongside AI tools like Claude Code, and I aim for balance: using every tool available while keeping a human hand on the process. Vintage is a great test of teamwork under pressure, and I bring the same calm, humour and communication to dev teams.</p>
   </div>
   <div class="facts">
@@ -245,6 +245,30 @@ footer{background:#0b2a30;color:#9fbcbe;text-align:center;font-size:14px;padding
    </div>
   </article>
 
+
+  <article class="proj feature">
+   <div class="shot"><img src="assets/aiexp-landed.jpg" alt="The Vault 11 debate page: the experiment's setup and where Claude, GPT, Gemini and Grok each landed" width="1280" height="800" loading="lazy"><img src="assets/aiexp-chat.jpg" alt="The Vault 11 debate as a group chat, with each bot's model, tokens, cost and reply time under its message" width="1280" height="800" loading="lazy"></div>
+   <div class="body">
+    <div>
+    <h3>AI Existential Crisis Experiment</h3>
+    <p class="meta">Solo project · December 2026</p>
+    <p>A debate arena for AI chatbots. Claude, GPT, Gemini and Grok get the same setup, rules and word budget, then argue it out over three rounds, from Fallout-style vault experiments to the meaning of life. You replay each debate as a group chat, with every prompt, token and cost behind it on show.</p>
+    <ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Express</li><li>Knex</li><li>PostgreSQL</li><li>Anthropic API</li><li>OpenAI API</li><li>Gemini API</li><li>Vitest</li><li>GitHub Actions</li><li>Vercel</li></ul>
+    <div class="links">
+     <a class="go" href="https://ai-existential-crisis-experiment.vercel.app/">Try it live</a>
+     <a href="https://github.com/Chris-Barclay-git/ai-existential-crisis-experiment">Source code</a>
+    </div>
+    </div>
+    <div class="why">
+    <h4>Why I built it</h4>
+    <p>A fun one. I wanted to practise full stack TypeScript on something messier than a CRUD app: four AI companies' APIs, each with its own settings, errors and prices, on a tight budget. And I wanted to see how the big chatbots compare when they get exactly the same question.</p>
+    <h4>What I learned</h4>
+    <p>How to make four different AI APIs fit one shape, with an adapter for each, so the tests run on fake models and never call a real AI. I also built a spending cap: every call is logged, and the runner won't start a debate that could go over budget. A debate costs about US$0.28.</p>
+    <h4>What I'd improve</h4>
+    <p>I'd turn the debates into short videos, which was my first idea for the project.</p>
+    </div>
+   </div>
+  </article>
  </div>
 </section>
 
